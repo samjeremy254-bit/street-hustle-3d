@@ -1,0 +1,53 @@
+name: Build Windows game
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot 4.8 and Windows export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="4.8"
+          mkdir -p "$RUNNER_TEMP/godot" "$HOME/.local/share/godot/export_templates/${version}.stable"
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${version}-stable/Godot_v${version}-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
+          mv "$RUNNER_TEMP/godot/Godot_v${version}-stable_linux.x86_64" "$RUNNER_TEMP/godot/godot"
+          chmod +x "$RUNNER_TEMP/godot/godot"
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${version}-stable/Godot_v${version}-stable_export_templates.tpz" -o "$RUNNER_TEMP/godot/templates.tpz"
+          mkdir "$RUNNER_TEMP/godot/templates"
+          unzip -q "$RUNNER_TEMP/godot/templates.tpz" -d "$RUNNER_TEMP/godot/templates"
+          cp -a "$RUNNER_TEMP/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/${version}.stable/"
+
+      - name: Validate and export
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/godot/godot" --headless --editor --path pc-game --quit
+          mkdir -p pc-game/build
+          "$RUNNER_TEMP/godot/godot" --headless --path pc-game --export-release "Windows Desktop" pc-game/build/StreetHustle.exe
+          test -s pc-game/build/StreetHustle.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Street-Hustle-Bayview-Windows
+          path: pc-game/build/StreetHustle.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach game to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" pc-game/build/StreetHustle.exe --generate-notes
