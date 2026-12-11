@@ -6,6 +6,7 @@ const StoryScript = preload("res://scripts/story.gd")
 
 var player
 var story
+var city
 var mission_title: Label
 var mission_objective: Label
 var chapter_label: Label
@@ -16,7 +17,7 @@ var message_timer := 0.0
 var prompt_label: Label
 
 func _ready() -> void:
-	var city := Node3D.new()
+	city = Node3D.new()
 	city.set_script(CityScript)
 	add_child(city)
 
@@ -41,6 +42,9 @@ func _ready() -> void:
 	_make_marker()
 
 func _process(delta: float) -> void:
+	var local_environment: Environment = city.environment_at(player.global_position)
+	if player.camera.environment != local_environment:
+		player.camera.environment = local_environment
 	if message_timer > 0.0:
 		message_timer -= delta
 		if message_timer <= 0.0:

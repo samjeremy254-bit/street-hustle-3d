@@ -18,6 +18,7 @@ var glass_material: StandardMaterial3D
 var road_material: StandardMaterial3D
 var sidewalk_material: StandardMaterial3D
 var interior_floor_material: StandardMaterial3D
+var interior_zones: Array[Dictionary] = []
 
 func _ready() -> void:
 	rng.seed = 73421
@@ -150,17 +151,10 @@ func _make_interior(center: Vector3, panorama_path: String, wall_color: Color, f
 	light.omni_range = 19.0
 	location.add_child(light)
 
-	var area := Area3D.new()
-	area.position.y = 4.0
-	area.environment = _interior_environment(panorama)
-	area.environment_mode = Area3D.ENVIRONMENT_MODE_REPLACE
-	area.priority = 2.0
-	var volume := CollisionShape3D.new()
-	var bounds := BoxShape3D.new()
-	bounds.size = Vector3(16.5, 7.5, 16.5)
-	volume.shape = bounds
-	area.add_child(volume)
-	location.add_child(area)
+	interior_zones.append({
+		"center": center,
+		"environment": _interior_environment(panorama)
+	})
 
 func _interior_environment(panorama: Texture2D) -> Environment:
 	var sky_material := PanoramaSkyMaterial.new()
@@ -178,6 +172,13 @@ func _interior_environment(panorama: Texture2D) -> Environment:
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	environment.fog_enabled = false
 	return environment
+
+func environment_at(position: Vector3) -> Environment:
+	for zone in interior_zones:
+		var center: Vector3 = zone.get("center", Vector3.ZERO)
+		if absf(position.x - center.x) <= 8.25 and absf(position.z - center.z) <= 8.25 and position.y < 8.0:
+			return zone.get("environment") as Environment
+	return null
 
 func _room_box(parent: Node3D, position: Vector3, size: Vector3, material: Material) -> void:
 	var body := StaticBody3D.new()

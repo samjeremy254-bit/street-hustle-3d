@@ -34,8 +34,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          "$RUNNER_TEMP/godot/godot" --headless --editor --path pc-game --quit
-          "$RUNNER_TEMP/godot/godot" --headless --path pc-game --quit-after 3
+          for mode in editor runtime; do
+            if [ "$mode" = editor ]; then
+              args=(--headless --editor --path pc-game --quit)
+            else
+              args=(--headless --path pc-game --quit-after 3)
+            fi
+            log="$RUNNER_TEMP/godot-${mode}.log"
+            "$RUNNER_TEMP/godot/godot" "${args[@]}" 2>&1 | tee "$log"
+            if grep -Eq 'SCRIPT ERROR:|Parse Error:|ERROR:' "$log"; then
+              echo "Godot reported errors during $mode validation."
+              exit 1
+            fi
+          done
           mkdir -p pc-game/build
           "$RUNNER_TEMP/godot/godot" --headless --path pc-game --export-release "Windows Desktop" build/StreetHustle.exe
           test -s pc-game/build/StreetHustle.exe
