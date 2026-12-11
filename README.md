@@ -19,6 +19,6 @@ Install Godot 4.8 or newer, import `pc-game/project.godot`, and press **F6** or 
 
 ## First story slice
 
-Return to Bayview, help Lena restock the community pantry, then find three records that can help the neighborhood defend its future. The city is generated from a large 8-by-8 district grid; this is the playable foundation for expanding the story, missions, art, and mobile controls.
+Return to Bayview, help Lena restock the community pantry, then find three records that can help the neighborhood defend its future. The city is generated from a large 8-by-8 district grid. Uploaded asphalt artwork textures the roads; the three HDR panoramas light and reflect in Lena's garage, the community center, and the old records room.
 
 The Windows build is a prototype, not a finished commercial game. Mobile support and additional content are planned after the PC controls and mission loop are established.

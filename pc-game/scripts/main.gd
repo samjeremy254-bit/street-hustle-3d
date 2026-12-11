@@ -34,8 +34,8 @@ func _ready() -> void:
 	story.message_changed.connect(_on_message_changed)
 	add_child(story)
 
-	_make_npc("LENA  •  GARAGE", Vector3(8.0, 0.0, 20.0), Color("#df8f61"))
-	_make_npc("MARCUS  •  COMMUNITY CENTER", Vector3(132.0, 0.0, 0.0), Color("#72a88d"))
+	_make_npc("LENA  •  GARAGE", Vector3(17.5, 0.0, 21.5), Color("#df8f61"))
+	_make_npc("MARCUS  •  COMMUNITY CENTER", Vector3(145.5, 0.0, 21.5), Color("#72a88d"))
 	_make_pickups("supply", StoryScript.SUPPLY_SITES, Color("#d3a15e"))
 	_make_pickups("ledger", StoryScript.LEDGER_SITES, Color("#85b8c2"))
 	_make_marker()

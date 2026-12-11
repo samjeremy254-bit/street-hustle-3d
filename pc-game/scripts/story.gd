@@ -3,13 +3,13 @@ extends Node
 signal mission_changed(title: String, objective: String, chapter: String)
 signal message_changed(message: String)
 
-const LENA_POSITION := Vector3(8.0, 0.0, 20.0)
-const CENTER_POSITION := Vector3(128.0, 0.0, 0.0)
+const LENA_POSITION := Vector3(20.0, 0.0, 20.0)
+const CENTER_POSITION := Vector3(148.0, 0.0, 20.0)
 const SUPPLY_SITES := [
 	Vector3(-64.0, 0.0, 24.0), Vector3(64.0, 0.0, -88.0), Vector3(-128.0, 0.0, 128.0)
 ]
 const LEDGER_SITES := [
-	Vector3(192.0, 0.0, 192.0), Vector3(-192.0, 0.0, 0.0), Vector3(0.0, 0.0, -192.0)
+	Vector3(-151.0, 0.0, 20.0), Vector3(-145.0, 0.0, 23.0), Vector3(-147.0, 0.0, 16.0)
 ]
 
 var stage := 0
