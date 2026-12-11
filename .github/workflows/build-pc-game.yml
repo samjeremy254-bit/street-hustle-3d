@@ -35,8 +35,9 @@ jobs:
         run: |
           set -euo pipefail
           "$RUNNER_TEMP/godot/godot" --headless --editor --path pc-game --quit
+          "$RUNNER_TEMP/godot/godot" --headless --path pc-game --quit-after 3
           mkdir -p pc-game/build
-          "$RUNNER_TEMP/godot/godot" --headless --path pc-game --export-release "Windows Desktop" pc-game/build/StreetHustle.exe
+          "$RUNNER_TEMP/godot/godot" --headless --path pc-game --export-release "Windows Desktop" build/StreetHustle.exe
           test -s pc-game/build/StreetHustle.exe
 
       - uses: actions/upload-artifact@v4
